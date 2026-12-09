@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define LW 3
+#define LK 5
+
+void losuj(int Tab[][LK], int lw);
+void wyswietl(int Tab[][LK], int lw);
+
+int main()
+{
+    int T[LW][LK];
+    int T2[LK][LW];
+    int S[LW][LW];
+
+    srand(time(NULL));
+
+    losuj(T, LW);
+
+    for (int i = 0; i < LK; i++)
+    {
+        for (int j = 0; j < LW; j++)
+        {
+            T2[i][j] = rand() % 100 + 1;
+        }
+    }
+
+    for (int i = 0; i < LW; i++)
+    {
+        for (int j = 0; j < LW; j++)
+        {
+            S[i][j] = 0;
+
+            for (int k = 0; k < LK; k++)
+            {
+                S[i][j] += T[i][k] * T2[k][j];
+            }
+        }
+    }
+
+    printf("Pierwsza macierz:\n");
+    wyswietl(T, LW);
+
+    printf("\nDruga macierz:\n");
+
+    for (int i = 0; i < LK; i++)
+    {
+        for (int j = 0; j < LW; j++)
+        {
+            printf("%4d", T2[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nIloczyn macierzy:\n");
+
+    for (int i = 0; i < LW; i++)
+    {
+        for (int j = 0; j < LW; j++)
+        {
+            printf("%6d", S[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+void losuj(int Tab[][LK], int lw)
+{
+    int i, j;
+
+    for (i = 0; i < lw; i++)
+    {
+        for (j = 0; j < LK; j++)
+        {
+            Tab[i][j] = rand() % 100 + 1;
+        }
+    }
+}
+
+void wyswietl(int Tab[][LK], int lw)
+{
+    int i, j;
+
+    for (i = 0; i < lw; i++)
+    {
+        for (j = 0; j < LK; j++)
+        {
+            printf("%4d", Tab[i][j]);
+        }
+        printf("\n");
+    }
+}
